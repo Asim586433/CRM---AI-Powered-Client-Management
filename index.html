@@ -1,0 +1,2035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>HighLevel CRM 2025 | AI-Powered Client Management</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #5B3B8C;
+            --primary-dark: #3A1F63;
+            --primary-glow: rgba(91, 59, 140, 0.4);
+            --secondary: #FF6B4A;
+            --accent: #00D4AA;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --dark: #0A0A2A;
+            --gray-100: #F8F9FC;
+            --gray-200: #F0F2F8;
+            --gray-600: #6B7280;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #FF6B4A 0%, #FF8A66 100%);
+            --gradient-3: linear-gradient(135deg, #00D4AA 0%, #00B894 100%);
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.12);
+            --shadow-xl: 0 30px 60px rgba(0, 0, 0, 0.15);
+            --blur-lg: blur(12px);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', 'SF Pro Text', sans-serif;
+            background: #F5F7FF;
+            min-height: 100vh;
+            padding: 24px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background Grid */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(91, 59, 140, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(91, 59, 140, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+            animation: gridFloat 20s linear infinite;
+        }
+
+        @keyframes gridFloat {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* Floating Orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.4;
+            z-index: 0;
+            pointer-events: none;
+            animation: floatOrb 15s ease-in-out infinite;
+        }
+
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.3), transparent);
+            top: -100px;
+            right: -100px;
+        }
+
+        .orb-2 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 107, 74, 0.3), transparent);
+            bottom: -50px;
+            left: -50px;
+            animation-delay: -5s;
+        }
+
+        .orb-3 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 212, 170, 0.2), transparent);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: -10s;
+        }
+
+        @keyframes floatOrb {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30px, 30px); }
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Glassmorphism Header */
+        .header {
+            background: var(--glass-bg);
+            backdrop-filter: var(--blur-lg);
+            border-radius: 32px;
+            padding: 24px 32px;
+            margin-bottom: 28px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .header:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .logo h1 {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo p {
+            color: var(--gray-600);
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 16px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 12px 24px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.2s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .stat-card:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--gray-600);
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        /* Neomorphic Navigation */
+        .nav-tabs {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border-radius: 60px;
+            padding: 8px;
+            margin-bottom: 28px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav-btn {
+            padding: 12px 28px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            color: var(--gray-600);
+            font-family: inherit;
+        }
+
+        .nav-btn.active {
+            background: var(--gradient-1);
+            color: white;
+            box-shadow: 0 4px 12px var(--primary-glow);
+            transform: scale(1.02);
+        }
+
+        .nav-btn:hover:not(.active) {
+            background: rgba(91, 59, 140, 0.08);
+            transform: translateY(-2px);
+        }
+
+        /* Main Content with Glass Effect */
+        .content {
+            background: var(--glass-bg);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            padding: 32px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--glass-border);
+            min-height: 600px;
+            transition: all 0.3s ease;
+        }
+
+        .page {
+            display: none;
+            animation: pageEnter 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes pageEnter {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 2025 Table Design */
+        .data-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 12px;
+            margin-top: 20px;
+        }
+
+        .data-table th {
+            text-align: left;
+            padding: 16px 12px;
+            color: var(--gray-600);
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .data-table td {
+            padding: 16px 12px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.2s ease;
+        }
+
+        .data-table tr:hover td {
+            transform: scale(1.01);
+            box-shadow: var(--shadow-md);
+            background: var(--gray-100);
+        }
+
+        /* Modern Badges */
+        .badge {
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+            transition: all 0.2s ease;
+        }
+
+        .badge-new { background: linear-gradient(135deg, #667eea20, #764ba220); color: #5B3B8C; border: 1px solid #667eea40; }
+        .badge-progress { background: linear-gradient(135deg, #FF6B4A20, #FF8A6620); color: #FF6B4A; border: 1px solid #FF6B4A40; }
+        .badge-converted { background: linear-gradient(135deg, #00D4AA20, #00B89420); color: #00B894; border: 1px solid #00D4AA40; }
+        .badge-lost { background: linear-gradient(135deg, #EF444420, #DC262620); color: #DC2626; border: 1px solid #EF444440; }
+
+        /* Form Elements 2025 */
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #E5E7EB;
+            border-radius: 20px;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px var(--primary-glow);
+        }
+
+        /* Buttons with Micro-interactions */
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: inherit;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:active::before {
+            width: 200px;
+            height: 200px;
+        }
+
+        .btn-primary {
+            background: var(--gradient-1);
+            color: white;
+            box-shadow: 0 4px 12px var(--primary-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px var(--primary-glow);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #EF4444, #DC2626);
+            color: white;
+        }
+
+        .btn-success {
+            background: var(--gradient-3);
+            color: white;
+        }
+
+        /* Workflow Cards 2025 */
+        .workflow-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        .workflow-card {
+            background: white;
+            border-radius: 28px;
+            padding: 24px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .workflow-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-1);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .workflow-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .workflow-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .workflow-card h3 {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 12px;
+            font-size: 20px;
+        }
+
+        /* Dashboard Cards 2025 */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .dashboard-card {
+            background: white;
+            padding: 28px;
+            border-radius: 28px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dashboard-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-1);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .dashboard-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .dashboard-card .number {
+            font-size: 48px;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 16px 0;
+        }
+
+        /* Metrics Grid */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        .metric-card {
+            background: white;
+            text-align: center;
+            padding: 28px;
+            border-radius: 28px;
+            transition: all 0.3s ease;
+        }
+
+        .metric-card:hover {
+            transform: scale(1.02);
+            box-shadow: var(--shadow-md);
+        }
+
+        .metric-value {
+            font-size: 42px;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 8px;
+        }
+
+        /* Modal 2025 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; backdrop-filter: blur(0); }
+            to { opacity: 1; backdrop-filter: blur(8px); }
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 40px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            animation: modalSlideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes modalSlideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--dark);
+            color: white;
+            padding: 16px 28px;
+            border-radius: 60px;
+            z-index: 2000;
+            animation: toastSlide 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: var(--shadow-lg);
+            font-weight: 500;
+            backdrop-filter: blur(12px);
+            background: rgba(10, 10, 42, 0.9);
+        }
+
+        @keyframes toastSlide {
+            from { transform: translateX(400px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body { padding: 16px; }
+            .header { flex-direction: column; gap: 20px; text-align: center; }
+            .nav-tabs { border-radius: 24px; justify-content: center; }
+            .nav-btn { padding: 10px 20px; font-size: 12px; }
+            .content { padding: 20px; }
+            .dashboard-card .number { font-size: 36px; }
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--gray-200);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<div class="container">
+    <!-- Header (Content unchanged) -->
+    <div class="header">
+        <div class="logo">
+            <h1>🚀 HighLevel CRM</h1>
+            <p>Tech Consulting | Client Management Automation</p>
+        </div>
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number" id="totalLeads">0</div>
+                <div class="stat-label">Total Leads</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="conversionRate">0%</div>
+                <div class="stat-label">Conversion Rate</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="activeWorkflows">0</div>
+                <div class="stat-label">Active Workflows</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav-tabs">
+        <button class="nav-btn active" onclick="showPage('dashboard')">📊 Dashboard</button>
+        <button class="nav-btn" onclick="showPage('leads')">👥 Lead Management</button>
+        <button class="nav-btn" onclick="showPage('workflows')">⚙️ Workflows</button>
+        <button class="nav-btn" onclick="showPage('campaigns')">📧 Campaigns</button>
+        <button class="nav-btn" onclick="showPage('integrations')">🔌 Integrations</button>
+        <button class="nav-btn" onclick="showPage('reports')">📈 Reports</button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content">
+        <!-- Dashboard Page -->
+        <div id="dashboard" class="page active">
+            <h2>CRM Dashboard</h2>
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <div>Lead Status Overview</div>
+                    <div class="number" id="dashNewLeads">0</div>
+                    <div>New Leads</div>
+                </div>
+                <div class="dashboard-card">
+                    <div>In Progress</div>
+                    <div class="number" id="dashProgressLeads">0</div>
+                    <div>Active Follow-ups</div>
+                </div>
+                <div class="dashboard-card">
+                    <div>Converted</div>
+                    <div class="number" id="dashConvertedLeads">0</div>
+                    <div>Customers</div>
+                </div>
+                <div class="dashboard-card">
+                    <div>Engagement Rate</div>
+                    <div class="number" id="engagementRate">0%</div>
+                    <div>Open Rate</div>
+                </div>
+            </div>
+
+            <h3>Recent Activity</h3>
+            <table class="data-table" id="recentActivityTable">
+                <thead>
+                    <tr><th>Lead Name</th><th>Activity</th><th>Date</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <!-- Leads Page -->
+        <div id="leads" class="page">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 16px;">
+                <h2>Lead Management</h2>
+                <button class="btn btn-primary" onclick="openAddLeadModal()">+ Add New Lead</button>
+            </div>
+            <table class="data-table" id="leadsTable">
+                <thead>
+                    <tr><th>Name</th><th>Email</th><th>Source</th><th>Status</th><th>Last Activity</th><th>Actions</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <!-- Workflows Page -->
+        <div id="workflows" class="page">
+            <h2>Automated Workflows</h2>
+            <div class="workflow-grid" id="workflowsGrid"></div>
+        </div>
+
+        <!-- Campaigns Page -->
+        <div id="campaigns" class="page">
+            <h2>Email Campaigns</h2>
+            <div class="workflow-grid" id="campaignsGrid"></div>
+        </div>
+
+        <!-- Integrations Page -->
+        <div id="integrations" class="page">
+            <h2>System Integrations</h2>
+            <div class="workflow-grid">
+                <div class="workflow-card">
+                    <h3>📧 Mailchimp Integration</h3>
+                    <p>Account: dummy@mailchimp.com</p>
+                    <p>Status: <span class="badge badge-converted">Connected</span></p>
+                    <p>Audiences Synced: 3</p>
+                    <button class="btn btn-primary" onclick="syncMailchimp()">Sync Now</button>
+                </div>
+                <div class="workflow-card">
+                    <h3>📊 Google Sheets Integration</h3>
+                    <p>Sheet: dummy-google-sheets-link.com</p>
+                    <p>Status: <span class="badge badge-converted">Active</span></p>
+                    <p>Leads Synced: <span id="sheetsSyncCount">156</span></p>
+                    <button class="btn btn-primary" onclick="syncGoogleSheets()">Sync Now</button>
+                </div>
+                <div class="workflow-card">
+                    <h3>🔄 Data Sync Status</h3>
+                    <p>Last Sync: <span id="lastSync">2024-01-15 10:30 AM</span></p>
+                    <p>Manual Entries Eliminated: ✅</p>
+                    <p>Auto-import: Enabled</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reports Page -->
+        <div id="reports" class="page">
+            <h2>Performance Reports</h2>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-value" id="reportOpenRate">75%</div>
+                    <div>Email Open Rate</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="reportClickRate">15%</div>
+                    <div>Click-Through Rate</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="reportConversionRate">40%</div>
+                    <div>Conversion Rate</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="reportLeadsCount">120</div>
+                    <div>Active Leads</div>
+                </div>
+            </div>
+            <h3 style="margin-top: 30px;">Funnel Performance</h3>
+            <table class="data-table">
+                <thead><tr><th>Stage</th><th>Leads</th><th>Conversion %</th></tr></thead>
+                <tbody id="funnelTable"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Add Lead Modal -->
+<div id="leadModal" class="modal">
+    <div class="modal-content">
+        <h2 style="margin-bottom: 24px;">Add New Lead</h2>
+        <form id="leadForm">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="leadName" required>
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="leadEmail" required>
+            </div>
+            <div class="form-group">
+                <label>Source</label>
+                <select id="leadSource">
+                    <option>Website Form</option>
+                    <option>Referral</option>
+                    <option>Social Media</option>
+                    <option>Email Campaign</option>
+                </select>
+            </div>
+            <div style="display: flex; gap: 12px; justify-content: flex-end;">
+                <button type="submit" class="btn btn-primary">Add Lead</button>
+                <button type="button" class="btn" onclick="closeModal()" style="background: #E5E7EB;">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Dummy Data (unchanged)
+    let leads = [
+        { id: 1, name: "John Doe", email: "johndoe@dummy.com", source: "Website Form", status: "new", lastActivity: "2024-01-15", createdAt: "2024-01-10" },
+        { id: 2, name: "Jane Smith", email: "janesmith@dummy.com", source: "Referral", status: "progress", lastActivity: "2024-01-14", createdAt: "2024-01-08" },
+        { id: 3, name: "Mike Johnson", email: "mike@dummy.com", source: "Social Media", status: "converted", lastActivity: "2024-01-13", createdAt: "2024-01-05" },
+        { id: 4, name: "Sarah Williams", email: "sarah@dummy.com", source: "Email Campaign", status: "progress", lastActivity: "2024-01-12", createdAt: "2024-01-09" },
+        { id: 5, name: "Robert Brown", email: "robert@dummy.com", source: "Website Form", status: "new", lastActivity: "2024-01-11", createdAt: "2024-01-11" },
+    ];
+
+    let workflows = [
+        { id: 1, name: "Lead Capture Workflow", description: "Auto-move leads from form submission to nurture sequence", status: "active", triggers: 47 },
+        { id: 2, name: "Follow-Up Workflow", description: "Trigger reminder emails after 3 days of no response", status: "active", triggers: 23 },
+        { id: 3, name: "Client Engagement Workflow", description: "Regularly send engaging content and offers", status: "active", triggers: 156 }
+    ];
+
+    let campaigns = [
+        { id: 1, name: "Welcome Campaign", description: "Introduce company and services to new leads", status: "active", sent: 89, openRate: "78%" },
+        { id: 2, name: "Onboarding Campaign", description: "Educational emails with success stories", status: "active", sent: 234, openRate: "72%" },
+        { id: 3, name: "Re-engagement Campaign", description: "Special offers for inactive leads", status: "active", sent: 67, openRate: "45%" }
+    ];
+
+    let activities = [
+        { lead: "John Doe", action: "Welcome email sent", date: "2024-01-15" },
+        { lead: "Jane Smith", action: "Follow-up triggered", date: "2024-01-14" },
+        { lead: "Mike Johnson", action: "Converted to customer", date: "2024-01-13" }
+    ];
+
+    // Helper Functions (all functionality preserved)
+    function updateStats() {
+        document.getElementById('totalLeads').innerText = leads.length;
+        const converted = leads.filter(l => l.status === 'converted').length;
+        const conversionRate = leads.length ? ((converted / leads.length) * 100).toFixed(1) : 0;
+        document.getElementById('conversionRate').innerText = conversionRate + '%';
+        document.getElementById('activeWorkflows').innerText = workflows.filter(w => w.status === 'active').length;
+        
+        document.getElementById('dashNewLeads').innerText = leads.filter(l => l.status === 'new').length;
+        document.getElementById('dashProgressLeads').innerText = leads.filter(l => l.status === 'progress').length;
+        document.getElementById('dashConvertedLeads').innerText = leads.filter(l => l.status === 'converted').length;
+        document.getElementById('engagementRate').innerText = "75%";
+        
+        document.getElementById('reportOpenRate').innerText = "75%";
+        document.getElementById('reportClickRate').innerText = "15%";
+        document.getElementById('reportConversionRate').innerText = conversionRate + '%';
+        document.getElementById('reportLeadsCount').innerText = leads.filter(l => l.status === 'progress').length;
+    }
+
+    function renderLeadsTable() {
+        const tbody = document.querySelector('#leadsTable tbody');
+        tbody.innerHTML = '';
+        leads.forEach(lead => {
+            const row = tbody.insertRow();
+            row.innerHTML = `
+                <td>${lead.name}</td>
+                <td>${lead.email}</td>
+                <td>${lead.source}</td>
+                <td><span class="badge badge-${lead.status === 'new' ? 'new' : lead.status === 'progress' ? 'progress' : lead.status === 'converted' ? 'converted' : 'lost'}">${lead.status}</span></td>
+                <td>${lead.lastActivity}</td>
+                <td><button class="btn btn-danger" onclick="deleteLead(${lead.id})" style="padding: 6px 16px; font-size: 12px;">Delete</button></td>
+            `;
+        });
+    }
+
+    function renderRecentActivity() {
+        const tbody = document.querySelector('#recentActivityTable tbody');
+        tbody.innerHTML = '';
+        activities.slice(0, 5).forEach(activity => {
+            const row = tbody.insertRow();
+            row.innerHTML = `<td>${activity.lead}</td><td>${activity.action}</td><td>${activity.date}</td>`;
+        });
+    }
+
+    function renderWorkflows() {
+        const grid = document.getElementById('workflowsGrid');
+        grid.innerHTML = '';
+        workflows.forEach(wf => {
+            grid.innerHTML += `
+                <div class="workflow-card">
+                    <h3>⚙️ ${wf.name}</h3>
+                    <p>${wf.description}</p>
+                    <div class="workflow-status" style="margin-top: 16px; padding-top: 16px; border-top: 1px solid #E5E7EB;">
+                        <span class="badge badge-converted">Active</span>
+                        <span style="float: right;">${wf.triggers} triggers this month</span>
+                    </div>
+                    <button class="btn btn-primary" style="margin-top: 16px; width: 100%;" onclick="triggerWorkflow(${wf.id})">Test Workflow</button>
+                </div>
+            `;
+        });
+    }
+
+    function renderCampaigns() {
+        const grid = document.getElementById('campaignsGrid');
+        grid.innerHTML = '';
+        campaigns.forEach(camp => {
+            grid.innerHTML += `
+                <div class="workflow-card">
+                    <h3>📧 ${camp.name}</h3>
+                    <p>${camp.description}</p>
+                    <div class="workflow-status" style="margin-top: 16px; padding-top: 16px; border-top: 1px solid #E5E7EB;">
+                        <div>Sent: ${camp.sent} emails</div>
+                        <div>Open Rate: ${camp.openRate}</div>
+                    </div>
+                    <button class="btn btn-success" style="margin-top: 16px; width: 100%;" onclick="sendCampaign(${camp.id})">Send Test Email</button>
+                </div>
+            `;
+        });
+    }
+
+    function renderFunnel() {
+        const tbody = document.getElementById('funnelTable');
+        tbody.innerHTML = '';
+        const stages = ['new', 'progress', 'converted'];
+        stages.forEach(stage => {
+            const count = leads.filter(l => l.status === stage).length;
+            const percentage = leads.length ? ((count / leads.length) * 100).toFixed(1) : 0;
+            tbody.innerHTML += `<tr><td>${stage.toUpperCase()}</td><td>${count}</td><td>${percentage}%</td></tr>`;
+        });
+    }
+
+    // Actions
+    function showPage(pageName) {
+        document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+        document.getElementById(pageName).classList.add('active');
+        document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+        
+        if(pageName === 'reports') renderFunnel();
+    }
+
+    function openAddLeadModal() {
+        document.getElementById('leadModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('leadModal').style.display = 'none';
+        document.getElementById('leadForm').reset();
+    }
+
+    function deleteLead(id) {
+        leads = leads.filter(lead => lead.id !== id);
+        renderLeadsTable();
+        updateStats();
+        showNotification('Lead deleted successfully');
+    }
+
+    function triggerWorkflow(id) {
+        const workflow = workflows.find(w => w.id === id);
+        showNotification(`✅ Workflow "${workflow.name}" triggered successfully! Test lead processed.`);
+        activities.unshift({ lead: "Test Lead", action: `${workflow.name} triggered`, date: new Date().toISOString().split('T')[0] });
+        renderRecentActivity();
+    }
+
+    function sendCampaign(id) {
+        const campaign = campaigns.find(c => c.id === id);
+        showNotification(`📧 Campaign "${campaign.name}" sent to test lead: johndoe@dummy.com`);
+    }
+
+    function syncMailchimp() {
+        showNotification('🔄 Syncing with Mailchimp... Audiences synchronized successfully!');
+        setTimeout(() => showNotification('✅ Mailchimp sync complete! 156 contacts updated.'), 1500);
+    }
+
+    function syncGoogleSheets() {
+        showNotification('📊 Syncing with Google Sheets...');
+        setTimeout(() => {
+            document.getElementById('sheetsSyncCount').innerText = parseInt(document.getElementById('sheetsSyncCount').innerText) + 12;
+            showNotification('✅ Google Sheets sync complete! 12 new leads imported.');
+            activities.unshift({ lead: "System", action: "Google Sheets sync completed", date: new Date().toISOString().split('T')[0] });
+            renderRecentActivity();
+        }, 1500);
+    }
+
+    function showNotification(message) {
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.innerText = message;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+    }
+
+    // Add lead form submission
+    document.getElementById('leadForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const newLead = {
+            id: leads.length + 1,
+            name: document.getElementById('leadName').value,
+            email: document.getElementById('leadEmail').value,
+            source: document.getElementById('leadSource').value,
+            status: 'new',
+            lastActivity: new Date().toISOString().split('T')[0],
+            createdAt: new Date().toISOString().split('T')[0]
+        };
+        leads.push(newLead);
+        activities.unshift({ lead: newLead.name, action: "Lead added to CRM", date: newLead.lastActivity });
+        renderLeadsTable();
+        renderRecentActivity();
+        updateStats();
+        closeModal();
+        showNotification('✅ Lead added successfully! Welcome workflow triggered.');
+        
+        setTimeout(() => showNotification('📧 Welcome email sent to ' + newLead.email), 500);
+    });
+
+    // Initial render
+    function init() {
+        renderLeadsTable();
+        renderRecentActivity();
+        renderWorkflows();
+        renderCampaigns();
+        updateStats();
+        renderFunnel();
+    }
+
+    init();
+</script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>HighLevel CRM 2025 | AI-Powered Client Management</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #5B3B8C;
+            --primary-dark: #3A1F63;
+            --primary-glow: rgba(91, 59, 140, 0.4);
+            --secondary: #FF6B4A;
+            --accent: #00D4AA;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --dark: #0A0A2A;
+            --gray-100: #F8F9FC;
+            --gray-200: #F0F2F8;
+            --gray-600: #6B7280;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #FF6B4A 0%, #FF8A66 100%);
+            --gradient-3: linear-gradient(135deg, #00D4AA 0%, #00B894 100%);
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.12);
+            --shadow-xl: 0 30px 60px rgba(0, 0, 0, 0.15);
+            --blur-lg: blur(12px);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', 'SF Pro Text', sans-serif;
+            background: #F5F7FF;
+            min-height: 100vh;
+            padding: 24px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background Grid */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(91, 59, 140, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(91, 59, 140, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+            animation: gridFloat 20s linear infinite;
+        }
+
+        @keyframes gridFloat {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* Floating Orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.4;
+            z-index: 0;
+            pointer-events: none;
+            animation: floatOrb 15s ease-in-out infinite;
+        }
+
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.3), transparent);
+            top: -100px;
+            right: -100px;
+        }
+
+        .orb-2 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 107, 74, 0.3), transparent);
+            bottom: -50px;
+            left: -50px;
+            animation-delay: -5s;
+        }
+
+        .orb-3 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 212, 170, 0.2), transparent);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: -10s;
+        }
+
+        @keyframes floatOrb {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30px, 30px); }
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Glassmorphism Header */
+        .header {
+            background: var(--glass-bg);
+            backdrop-filter: var(--blur-lg);
+            border-radius: 32px;
+            padding: 24px 32px;
+            margin-bottom: 28px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .header:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .logo h1 {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo p {
+            color: var(--gray-600);
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 16px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 12px 24px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.2s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .stat-card:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--gray-600);
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        /* Neomorphic Navigation */
+        .nav-tabs {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border-radius: 60px;
+            padding: 8px;
+            margin-bottom: 28px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav-btn {
+            padding: 12px 28px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            color: var(--gray-600);
+            font-family: inherit;
+        }
+
+        .nav-btn.active {
+            background: var(--gradient-1);
+            color: white;
+            box-shadow: 0 4px 12px var(--primary-glow);
+            transform: scale(1.02);
+        }
+
+        .nav-btn:hover:not(.active) {
+            background: rgba(91, 59, 140, 0.08);
+            transform: translateY(-2px);
+        }
+
+        /* Main Content with Glass Effect */
+        .content {
+            background: var(--glass-bg);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            padding: 32px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--glass-border);
+            min-height: 600px;
+            transition: all 0.3s ease;
+        }
+
+        .page {
+            display: none;
+            animation: pageEnter 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes pageEnter {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 2025 Table Design */
+        .data-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 12px;
+            margin-top: 20px;
+        }
+
+        .data-table th {
+            text-align: left;
+            padding: 16px 12px;
+            color: var(--gray-600);
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .data-table td {
+            padding: 16px 12px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.2s ease;
+        }
+
+        .data-table tr:hover td {
+            transform: scale(1.01);
+            box-shadow: var(--shadow-md);
+            background: var(--gray-100);
+        }
+
+        /* Modern Badges */
+        .badge {
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+            transition: all 0.2s ease;
+        }
+
+        .badge-new { background: linear-gradient(135deg, #667eea20, #764ba220); color: #5B3B8C; border: 1px solid #667eea40; }
+        .badge-progress { background: linear-gradient(135deg, #FF6B4A20, #FF8A6620); color: #FF6B4A; border: 1px solid #FF6B4A40; }
+        .badge-converted { background: linear-gradient(135deg, #00D4AA20, #00B89420); color: #00B894; border: 1px solid #00D4AA40; }
+        .badge-lost { background: linear-gradient(135deg, #EF444420, #DC262620); color: #DC2626; border: 1px solid #EF444440; }
+
+        /* Form Elements 2025 */
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #E5E7EB;
+            border-radius: 20px;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px var(--primary-glow);
+        }
+
+        /* Buttons with Micro-interactions */
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: inherit;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:active::before {
+            width: 200px;
+            height: 200px;
+        }
+
+        .btn-primary {
+            background: var(--gradient-1);
+            color: white;
+            box-shadow: 0 4px 12px var(--primary-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px var(--primary-glow);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #EF4444, #DC2626);
+            color: white;
+        }
+
+        .btn-success {
+            background: var(--gradient-3);
+            color: white;
+        }
+
+        /* Workflow Cards 2025 */
+        .workflow-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        .workflow-card {
+            background: white;
+            border-radius: 28px;
+            padding: 24px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .workflow-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-1);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .workflow-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .workflow-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .workflow-card h3 {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 12px;
+            font-size: 20px;
+        }
+
+        /* Dashboard Cards 2025 */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .dashboard-card {
+            background: white;
+            padding: 28px;
+            border-radius: 28px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dashboard-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-1);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .dashboard-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .dashboard-card .number {
+            font-size: 48px;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 16px 0;
+        }
+
+        /* Metrics Grid */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        .metric-card {
+            background: white;
+            text-align: center;
+            padding: 28px;
+            border-radius: 28px;
+            transition: all 0.3s ease;
+        }
+
+        .metric-card:hover {
+            transform: scale(1.02);
+            box-shadow: var(--shadow-md);
+        }
+
+        .metric-value {
+            font-size: 42px;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 8px;
+        }
+
+        /* Modal 2025 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; backdrop-filter: blur(0); }
+            to { opacity: 1; backdrop-filter: blur(8px); }
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 40px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            animation: modalSlideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes modalSlideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--dark);
+            color: white;
+            padding: 16px 28px;
+            border-radius: 60px;
+            z-index: 2000;
+            animation: toastSlide 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: var(--shadow-lg);
+            font-weight: 500;
+            backdrop-filter: blur(12px);
+            background: rgba(10, 10, 42, 0.9);
+        }
+
+        @keyframes toastSlide {
+            from { transform: translateX(400px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body { padding: 16px; }
+            .header { flex-direction: column; gap: 20px; text-align: center; }
+            .nav-tabs { border-radius: 24px; justify-content: center; }
+            .nav-btn { padding: 10px 20px; font-size: 12px; }
+            .content { padding: 20px; }
+            .dashboard-card .number { font-size: 36px; }
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--gray-200);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<div class="container">
+    <!-- Header (Content unchanged) -->
+    <div class="header">
+        <div class="logo">
+            <h1>🚀 HighLevel CRM</h1>
+            <p>Tech Consulting | Client Management Automation</p>
+        </div>
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number" id="totalLeads">0</div>
+                <div class="stat-label">Total Leads</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="conversionRate">0%</div>
+                <div class="stat-label">Conversion Rate</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="activeWorkflows">0</div>
+                <div class="stat-label">Active Workflows</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav-tabs">
+        <button class="nav-btn active" onclick="showPage('dashboard')">📊 Dashboard</button>
+        <button class="nav-btn" onclick="showPage('leads')">👥 Lead Management</button>
+        <button class="nav-btn" onclick="showPage('workflows')">⚙️ Workflows</button>
+        <button class="nav-btn" onclick="showPage('campaigns')">📧 Campaigns</button>
+        <button class="nav-btn" onclick="showPage('integrations')">🔌 Integrations</button>
+        <button class="nav-btn" onclick="showPage('reports')">📈 Reports</button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content">
+        <!-- Dashboard Page -->
+        <div id="dashboard" class="page active">
+            <h2>CRM Dashboard</h2>
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <div>Lead Status Overview</div>
+                    <div class="number" id="dashNewLeads">0</div>
+                    <div>New Leads</div>
+                </div>
+                <div class="dashboard-card">
+                    <div>In Progress</div>
+                    <div class="number" id="dashProgressLeads">0</div>
+                    <div>Active Follow-ups</div>
+                </div>
+                <div class="dashboard-card">
+                    <div>Converted</div>
+                    <div class="number" id="dashConvertedLeads">0</div>
+                    <div>Customers</div>
+                </div>
+                <div class="dashboard-card">
+                    <div>Engagement Rate</div>
+                    <div class="number" id="engagementRate">0%</div>
+                    <div>Open Rate</div>
+                </div>
+            </div>
+
+            <h3>Recent Activity</h3>
+            <table class="data-table" id="recentActivityTable">
+                <thead>
+                    <tr><th>Lead Name</th><th>Activity</th><th>Date</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <!-- Leads Page -->
+        <div id="leads" class="page">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 16px;">
+                <h2>Lead Management</h2>
+                <button class="btn btn-primary" onclick="openAddLeadModal()">+ Add New Lead</button>
+            </div>
+            <table class="data-table" id="leadsTable">
+                <thead>
+                    <tr><th>Name</th><th>Email</th><th>Source</th><th>Status</th><th>Last Activity</th><th>Actions</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <!-- Workflows Page -->
+        <div id="workflows" class="page">
+            <h2>Automated Workflows</h2>
+            <div class="workflow-grid" id="workflowsGrid"></div>
+        </div>
+
+        <!-- Campaigns Page -->
+        <div id="campaigns" class="page">
+            <h2>Email Campaigns</h2>
+            <div class="workflow-grid" id="campaignsGrid"></div>
+        </div>
+
+        <!-- Integrations Page -->
+        <div id="integrations" class="page">
+            <h2>System Integrations</h2>
+            <div class="workflow-grid">
+                <div class="workflow-card">
+                    <h3>📧 Mailchimp Integration</h3>
+                    <p>Account: dummy@mailchimp.com</p>
+                    <p>Status: <span class="badge badge-converted">Connected</span></p>
+                    <p>Audiences Synced: 3</p>
+                    <button class="btn btn-primary" onclick="syncMailchimp()">Sync Now</button>
+                </div>
+                <div class="workflow-card">
+                    <h3>📊 Google Sheets Integration</h3>
+                    <p>Sheet: dummy-google-sheets-link.com</p>
+                    <p>Status: <span class="badge badge-converted">Active</span></p>
+                    <p>Leads Synced: <span id="sheetsSyncCount">156</span></p>
+                    <button class="btn btn-primary" onclick="syncGoogleSheets()">Sync Now</button>
+                </div>
+                <div class="workflow-card">
+                    <h3>🔄 Data Sync Status</h3>
+                    <p>Last Sync: <span id="lastSync">2024-01-15 10:30 AM</span></p>
+                    <p>Manual Entries Eliminated: ✅</p>
+                    <p>Auto-import: Enabled</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reports Page -->
+        <div id="reports" class="page">
+            <h2>Performance Reports</h2>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-value" id="reportOpenRate">75%</div>
+                    <div>Email Open Rate</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="reportClickRate">15%</div>
+                    <div>Click-Through Rate</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="reportConversionRate">40%</div>
+                    <div>Conversion Rate</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="reportLeadsCount">120</div>
+                    <div>Active Leads</div>
+                </div>
+            </div>
+            <h3 style="margin-top: 30px;">Funnel Performance</h3>
+            <table class="data-table">
+                <thead><tr><th>Stage</th><th>Leads</th><th>Conversion %</th></tr></thead>
+                <tbody id="funnelTable"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Add Lead Modal -->
+<div id="leadModal" class="modal">
+    <div class="modal-content">
+        <h2 style="margin-bottom: 24px;">Add New Lead</h2>
+        <form id="leadForm">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="leadName" required>
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="leadEmail" required>
+            </div>
+            <div class="form-group">
+                <label>Source</label>
+                <select id="leadSource">
+                    <option>Website Form</option>
+                    <option>Referral</option>
+                    <option>Social Media</option>
+                    <option>Email Campaign</option>
+                </select>
+            </div>
+            <div style="display: flex; gap: 12px; justify-content: flex-end;">
+                <button type="submit" class="btn btn-primary">Add Lead</button>
+                <button type="button" class="btn" onclick="closeModal()" style="background: #E5E7EB;">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Dummy Data (unchanged)
+    let leads = [
+        { id: 1, name: "John Doe", email: "johndoe@dummy.com", source: "Website Form", status: "new", lastActivity: "2024-01-15", createdAt: "2024-01-10" },
+        { id: 2, name: "Jane Smith", email: "janesmith@dummy.com", source: "Referral", status: "progress", lastActivity: "2024-01-14", createdAt: "2024-01-08" },
+        { id: 3, name: "Mike Johnson", email: "mike@dummy.com", source: "Social Media", status: "converted", lastActivity: "2024-01-13", createdAt: "2024-01-05" },
+        { id: 4, name: "Sarah Williams", email: "sarah@dummy.com", source: "Email Campaign", status: "progress", lastActivity: "2024-01-12", createdAt: "2024-01-09" },
+        { id: 5, name: "Robert Brown", email: "robert@dummy.com", source: "Website Form", status: "new", lastActivity: "2024-01-11", createdAt: "2024-01-11" },
+    ];
+
+    let workflows = [
+        { id: 1, name: "Lead Capture Workflow", description: "Auto-move leads from form submission to nurture sequence", status: "active", triggers: 47 },
+        { id: 2, name: "Follow-Up Workflow", description: "Trigger reminder emails after 3 days of no response", status: "active", triggers: 23 },
+        { id: 3, name: "Client Engagement Workflow", description: "Regularly send engaging content and offers", status: "active", triggers: 156 }
+    ];
+
+    let campaigns = [
+        { id: 1, name: "Welcome Campaign", description: "Introduce company and services to new leads", status: "active", sent: 89, openRate: "78%" },
+        { id: 2, name: "Onboarding Campaign", description: "Educational emails with success stories", status: "active", sent: 234, openRate: "72%" },
+        { id: 3, name: "Re-engagement Campaign", description: "Special offers for inactive leads", status: "active", sent: 67, openRate: "45%" }
+    ];
+
+    let activities = [
+        { lead: "John Doe", action: "Welcome email sent", date: "2024-01-15" },
+        { lead: "Jane Smith", action: "Follow-up triggered", date: "2024-01-14" },
+        { lead: "Mike Johnson", action: "Converted to customer", date: "2024-01-13" }
+    ];
+
+    // Helper Functions (all functionality preserved)
+    function updateStats() {
+        document.getElementById('totalLeads').innerText = leads.length;
+        const converted = leads.filter(l => l.status === 'converted').length;
+        const conversionRate = leads.length ? ((converted / leads.length) * 100).toFixed(1) : 0;
+        document.getElementById('conversionRate').innerText = conversionRate + '%';
+        document.getElementById('activeWorkflows').innerText = workflows.filter(w => w.status === 'active').length;
+        
+        document.getElementById('dashNewLeads').innerText = leads.filter(l => l.status === 'new').length;
+        document.getElementById('dashProgressLeads').innerText = leads.filter(l => l.status === 'progress').length;
+        document.getElementById('dashConvertedLeads').innerText = leads.filter(l => l.status === 'converted').length;
+        document.getElementById('engagementRate').innerText = "75%";
+        
+        document.getElementById('reportOpenRate').innerText = "75%";
+        document.getElementById('reportClickRate').innerText = "15%";
+        document.getElementById('reportConversionRate').innerText = conversionRate + '%';
+        document.getElementById('reportLeadsCount').innerText = leads.filter(l => l.status === 'progress').length;
+    }
+
+    function renderLeadsTable() {
+        const tbody = document.querySelector('#leadsTable tbody');
+        tbody.innerHTML = '';
+        leads.forEach(lead => {
+            const row = tbody.insertRow();
+            row.innerHTML = `
+                <td>${lead.name}</td>
+                <td>${lead.email}</td>
+                <td>${lead.source}</td>
+                <td><span class="badge badge-${lead.status === 'new' ? 'new' : lead.status === 'progress' ? 'progress' : lead.status === 'converted' ? 'converted' : 'lost'}">${lead.status}</span></td>
+                <td>${lead.lastActivity}</td>
+                <td><button class="btn btn-danger" onclick="deleteLead(${lead.id})" style="padding: 6px 16px; font-size: 12px;">Delete</button></td>
+            `;
+        });
+    }
+
+    function renderRecentActivity() {
+        const tbody = document.querySelector('#recentActivityTable tbody');
+        tbody.innerHTML = '';
+        activities.slice(0, 5).forEach(activity => {
+            const row = tbody.insertRow();
+            row.innerHTML = `<td>${activity.lead}</td><td>${activity.action}</td><td>${activity.date}</td>`;
+        });
+    }
+
+    function renderWorkflows() {
+        const grid = document.getElementById('workflowsGrid');
+        grid.innerHTML = '';
+        workflows.forEach(wf => {
+            grid.innerHTML += `
+                <div class="workflow-card">
+                    <h3>⚙️ ${wf.name}</h3>
+                    <p>${wf.description}</p>
+                    <div class="workflow-status" style="margin-top: 16px; padding-top: 16px; border-top: 1px solid #E5E7EB;">
+                        <span class="badge badge-converted">Active</span>
+                        <span style="float: right;">${wf.triggers} triggers this month</span>
+                    </div>
+                    <button class="btn btn-primary" style="margin-top: 16px; width: 100%;" onclick="triggerWorkflow(${wf.id})">Test Workflow</button>
+                </div>
+            `;
+        });
+    }
+
+    function renderCampaigns() {
+        const grid = document.getElementById('campaignsGrid');
+        grid.innerHTML = '';
+        campaigns.forEach(camp => {
+            grid.innerHTML += `
+                <div class="workflow-card">
+                    <h3>📧 ${camp.name}</h3>
+                    <p>${camp.description}</p>
+                    <div class="workflow-status" style="margin-top: 16px; padding-top: 16px; border-top: 1px solid #E5E7EB;">
+                        <div>Sent: ${camp.sent} emails</div>
+                        <div>Open Rate: ${camp.openRate}</div>
+                    </div>
+                    <button class="btn btn-success" style="margin-top: 16px; width: 100%;" onclick="sendCampaign(${camp.id})">Send Test Email</button>
+                </div>
+            `;
+        });
+    }
+
+    function renderFunnel() {
+        const tbody = document.getElementById('funnelTable');
+        tbody.innerHTML = '';
+        const stages = ['new', 'progress', 'converted'];
+        stages.forEach(stage => {
+            const count = leads.filter(l => l.status === stage).length;
+            const percentage = leads.length ? ((count / leads.length) * 100).toFixed(1) : 0;
+            tbody.innerHTML += `<tr><td>${stage.toUpperCase()}</td><td>${count}</td><td>${percentage}%</td></tr>`;
+        });
+    }
+
+    // Actions
+    function showPage(pageName) {
+        document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+        document.getElementById(pageName).classList.add('active');
+        document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+        
+        if(pageName === 'reports') renderFunnel();
+    }
+
+    function openAddLeadModal() {
+        document.getElementById('leadModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('leadModal').style.display = 'none';
+        document.getElementById('leadForm').reset();
+    }
+
+    function deleteLead(id) {
+        leads = leads.filter(lead => lead.id !== id);
+        renderLeadsTable();
+        updateStats();
+        showNotification('Lead deleted successfully');
+    }
+
+    function triggerWorkflow(id) {
+        const workflow = workflows.find(w => w.id === id);
+        showNotification(`✅ Workflow "${workflow.name}" triggered successfully! Test lead processed.`);
+        activities.unshift({ lead: "Test Lead", action: `${workflow.name} triggered`, date: new Date().toISOString().split('T')[0] });
+        renderRecentActivity();
+    }
+
+    function sendCampaign(id) {
+        const campaign = campaigns.find(c => c.id === id);
+        showNotification(`📧 Campaign "${campaign.name}" sent to test lead: johndoe@dummy.com`);
+    }
+
+    function syncMailchimp() {
+        showNotification('🔄 Syncing with Mailchimp... Audiences synchronized successfully!');
+        setTimeout(() => showNotification('✅ Mailchimp sync complete! 156 contacts updated.'), 1500);
+    }
+
+    function syncGoogleSheets() {
+        showNotification('📊 Syncing with Google Sheets...');
+        setTimeout(() => {
+            document.getElementById('sheetsSyncCount').innerText = parseInt(document.getElementById('sheetsSyncCount').innerText) + 12;
+            showNotification('✅ Google Sheets sync complete! 12 new leads imported.');
+            activities.unshift({ lead: "System", action: "Google Sheets sync completed", date: new Date().toISOString().split('T')[0] });
+            renderRecentActivity();
+        }, 1500);
+    }
+
+    function showNotification(message) {
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.innerText = message;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+    }
+
+    // Add lead form submission
+    document.getElementById('leadForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const newLead = {
+            id: leads.length + 1,
+            name: document.getElementById('leadName').value,
+            email: document.getElementById('leadEmail').value,
+            source: document.getElementById('leadSource').value,
+            status: 'new',
+            lastActivity: new Date().toISOString().split('T')[0],
+            createdAt: new Date().toISOString().split('T')[0]
+        };
+        leads.push(newLead);
+        activities.unshift({ lead: newLead.name, action: "Lead added to CRM", date: newLead.lastActivity });
+        renderLeadsTable();
+        renderRecentActivity();
+        updateStats();
+        closeModal();
+        showNotification('✅ Lead added successfully! Welcome workflow triggered.');
+        
+        setTimeout(() => showNotification('📧 Welcome email sent to ' + newLead.email), 500);
+    });
+
+    // Initial render
+    function init() {
+        renderLeadsTable();
+        renderRecentActivity();
+        renderWorkflows();
+        renderCampaigns();
+        updateStats();
+        renderFunnel();
+    }
+
+    init();
+</script>
+</body>
+</html>
